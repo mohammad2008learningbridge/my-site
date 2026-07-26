@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصتي | تعلم الإنجليزية والدراسة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0d1b2a 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 30px;
+            background: rgba(10, 10, 26, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .main-content {
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .home-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+            padding: 40px 20px;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .welcome-text h1 {
+            font-size: 3em;
+            color: #00d4ff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .welcome-text p {
+            font-size: 1.2em;
+            color: #888;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .portal-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 24px;
+            padding: 50px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+        }
+
+        .portal-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .portal-card h2 {
+            font-size: 1.8em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .portal-card p {
+            color: #888;
+            font-size: 1em;
+        }
+
+        .portal-card.english {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .portal-card.study {
+            border-color: rgba(255, 193, 7, 0.3);
+        }
+
+        .portal-card.study h2 {
+            color: #ffc107;
+        }
+
+        .page {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h2 {
+            font-size: 2.5em;
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #888;
+            font-size: 1.1em;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .skill-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            font-size: 1.4em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: #888;
+            font-size: 0.95em;
+        }
+
+        .skill-progress {
+            margin-top: 15px;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #0099cc);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .skill-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .skill-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .back-btn {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            color: #00d4ff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 212, 255, 0.2);
+        }
+
+        .audio-player {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .reading-passage {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            line-height: 2;
+            font-size: 1.1em;
+        }
+
+        .highlight-word {
+            color: #00d4ff;
+            cursor: pointer;
+            border-bottom: 1px dotted #00d4ff;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-word:hover {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .writing-exercise {
+            margin: 20px 0;
+        }
+
+        .writing-input {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            background: rgba(0, 0, 0, 0.2);
+            color: #e0e0e0;
+            font-size: 1em;
+            resize: vertical;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .chat-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            padding: 12px 18px;
+            margin: 10px 0;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+
+        .chat-message.bot {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            margin-right: auto;
+        }
+
+        .chat-message.user {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            margin-left: auto;
+            text-align: left;
+        }
+
+        .vocab-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .vocab-card:hover {
+            border-color: rgba(0, 212, 255, 0.5);
+            transform: translateX(-5px);
+        }
+
+        .vocab-word {
+            font-size: 1.3em;
+            color: #00d4ff;
+        }
+
+        .vocab-meaning {
+            color: #888;
+        }
+
+        .speak-btn {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            color: #00d4ff;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .speak-btn:hover {
+            background: rgba(0, 212, 255, 0.2);
+        }
+
+        .study-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .study-tool-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .study-tool-card:hover {
+            border-color: rgba(255, 193, 7, 0.5);
+            box-shadow: 0 15px 40px rgba(255, 193, 7, 0.1);
+        }
+
+        .study-tool-card h3 {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+
+        .pomodoro-timer {
+            font-size: 4em;
+            color: #ffc107;
+            text-align: center;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .timer-btn {
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .timer-btn.start {
+            background: #4caf50;
+            color: white;
+        }
+
+        .timer-btn.pause {
+            background: #ff9800;
+            color: white;
+        }
+
+        .timer-btn.reset {
+            background: #f44336;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-text h1 {
+                font-size: 2em;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0, 212, 255, 0.9);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .level-a1 { background: #4caf50; color: white; }
+        .level-a2 { background: #8bc34a; color: white; }
+        .level-b1 { background: #ffc107; color: black; }
+        .level-b2 { background: #ff9800; color: white; }
+        .level-c1 { background: #f44336; color: white; }
+
+        .level-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            background: transparent;
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .level-btn:hover, .level-btn.active {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="logo">📚 منصتي</div>
+        <div class="nav-links">
+            <a href="#" onclick="showPage('home')" class="active" id="nav-home">الرئيسية</a>
+            <a href="#" onclick="showPage('english')" id="nav-english">الإنجليزية</a>
+            <a href="#" onclick="showPage('study')" id="nav-study">الدراسة</a>
+            <a href="#" onclick="showPage('progress')" id="nav-progress">تقدمي</a>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+        
+        <!-- الصفحة الرئيسية -->
+        <div class="page active" id="home">
+            <div class="home-page">
+                <div class="welcome-text">
+                    <h1>مرحباً بك في منصتي! 🎯</h1>
+                    <p>اختر مسارك: تعلم الإنجليزية من الصفر حتى الاحتراف، أو أدوات الدراسة</p>
+                </div>
+                
+                <div class="portal-grid">
+                    <div class="portal-card english" onclick="showPage('english')">
+                        <div class="portal-icon">🇬🇧</div>
+                        <h2>تعلم الإنجليزية</h2>
+                        <p>من المستوى A1 حتى C1<br>استماع، قراءة، كتابة، محادثة</p>
+                    </div>
+                    
+                    <div class="portal-card study" onclick="showPage('study')">
+                        <div class="portal-icon">📚</div>
+                        <h2>أدوات الدراسة</h2>
+                        <p>مؤقت بومودورو، قائمة مهام<br>جدول دراسي، ملاحظات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة الإنجليزية -->
+        <div class="page" id="english">
+            <div class="page-header">
+                <h2>🇬🇧 تعلم الإنجليزية</h2>
+                <p>اختر المهارة التي تريد تطويرها</p>
+                
+                <div class="level-selector">
+                    <button class="level-btn active" onclick="setLevel('a1')">A1 - مبتدئ</button>
+                    <button class="level-btn" onclick="setLevel('a2')">A2 - أساسي</button>
+                    <button class="level-btn" onclick="setLevel('b1')">B1 - متوسط</button>
+                    <button class="level-btn" onclick="setLevel('b2')">B2 - فوق المتوسط</button>
+                    <button class="level-btn" onclick="setLevel('c1')">C1 - متقدم</button>
+                </div>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card" onclick="showSkill('listening')">
+                    <div class="skill-icon">🎧</div>
+                    <h3>Listening - استماع</h3>
+                    <p>تدريبات صوتية وتمارين فهم</p>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width: 30%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card" onclick="showSkill('reading')">
+                    <div class="skill-icon">📖</div>
+                    <h3>Reading - قراءة</h3>
+                    <p>مقالات وقصص حسب المستوى</p>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width: 45%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card" onclick="showSkill('writing')">
+                    <div class="skill-icon">✍️</div>
+                    <h3>Writing - كتابة</h3>
+                    <p>تمارين قواعد وكتابة جمل</p>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width: 25%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card" onclick="showSkill('speaking')">
+                    <div class="skill-icon">🗣️</div>
+                    <h3>Speaking - محادثة</h3>
+                    <p>جمل شائعة ومحاكاة حوارات</p>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width: 20%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card" onclick="showSkill('vocabulary')">
+                    <div class="skill-icon">🧠</div>
+                    <h3>Vocabulary - مفردات</h3>
+                    <p>كلمات جديدة واختبارات</p>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width: 40%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card" onclick="showSkill('grammar')">
+                    <div class="skill-icon">📐</div>
+                    <h3>Grammar - قواعد</h3>
+                    <p>قواعد النحو من A1 إلى C1</p>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" style="width: 35%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الاستماع -->
+            <div class="skill-section" id="listening-section">
+                <button class="back-btn" onclick="hideSkill()">← رجوع للمهارات</button>
+                <h3>🎧 تدريب الاستماع - <span class="level-badge level-a1" id="listening-level">A1</span></h3>
+                
+                <div class="audio-player">
+                    <p style="margin-bottom: 15px;">اضغط Play للاستماع إلى المقطع</p>
+                    <button class="play-btn" onclick="playAudio()">▶️</button>
+                    <p style="margin-top: 15px; color: #888;" id="audio-text">"Hello, my name is John. I am from London."</p>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 15px;">أسئلة الفهم:</h4>
+                    <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px;">
+                        <p style="margin-bottom: 15px;">1. What is the speaker's name?</p>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <label style="cursor: pointer; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                <input type="radio" name="q1" value="a"> A) Michael
+                            </label>
+                            <label style="cursor: pointer; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                <input type="radio" name="q1" value="b"> B) John
+                            </label>
+                            <label style="cursor: pointer; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                <input type="radio" name="q1" value="c"> C) David
+                            </label>
+                        </div>
+                        <button class="check-btn" onclick="checkAnswer('q1', 'b')" style="margin-top: 15px;">تحقق من الإجابة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم القراءة -->
+            <div class="skill-section" id="reading-section">
+                <button class="back-btn" onclick="hideSkill()">← رجوع للمهارات</button>
+                <h3>📖 تمارين القراءة - <span class="level-badge level-a1" id="reading-level">A1</span></h3>
+                
+                <div class="reading-passage">
+                    <h4 style="color: #00d4ff; margin-bottom: 15px;">My Daily Routine</h4>
+                    <p>
+                        I wake up at 7:00 AM every day. First, I <span class="highlight-word" onclick="speakWord('brush')">brush</span> my teeth and wash my face. Then, I have <span class="highlight-word" onclick="speakWord('breakfast')">breakfast</span> with my family. I usually eat eggs and drink orange juice.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        After breakfast, I go to work by bus. I work in an office from 9:00 AM to 5:00 PM. At lunch time, I eat a sandwich and drink coffee. In the evening, I go to the gym or read books at home.
+                    </p>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 15px;">اختر الإجابة الصحيحة:</h4>
+                    <p style="margin-bottom: 10px;">What time does the writer wake up?</p>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <label style="cursor: pointer; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                            <input type="radio" name="rq1" value="a"> A) 6:00 AM
+                        </label>
+                        <label style="cursor: pointer; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                            <input type="radio" name="rq1" value="b"> B) 7:00 AM
+                        </label>
+                        <label style="cursor: pointer; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                            <input type="radio" name="rq1" value="c"> C) 8:00 AM
+                        </label>
+                    </div>
+                    <button class="check-btn" onclick="checkAnswer('rq1', 'b')">تحقق</button>
+                </div>
+            </div>
+
+            <!-- قسم الكتابة -->
+            <div class="skill-section" id="writing-section">
+                <button class="back-btn" onclick="hideSkill()">← رجوع للمهارات</button>
+                <h3>✍️ تمارين الكتابة - <span class="level-badge level-a1" id="writing-level">A1</span></h3>
+                
+                <div class="writing-exercise">
+                    <h4 style="color: #00d4ff; margin-bottom: 15px;">أكمل الجملة:</h4>
+                    <p style="margin-bottom: 15px;">She _____ to school every day. (go)</p>
+                    <input type="text" class="writing-input" id="writing-answer" placeholder="اكتب إجابتك هنا...">
+                    <button class="check-btn" onclick="checkWriting()">تحقق</button>
+                    <p id="writing-feedback" style="margin-top: 15px;"></p>
+                </div>
+                
+                <div class="writing-exercise" style="margin-top: 30px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 15px;">اكتب عن نفسك (3-5 جمل):</h4>
+                    <textarea class="writing-input" placeholder="My name is... I am... years old. I like..."></textarea>
+                    <button class="check-btn" onclick="showToast('تم حفظ نصك!')">حفظ</button>
+                </div>
+            </div>
+
+            <!-- قسم المحادثة -->
+            <div class="skill-section" id="speaking-section">
+                <button class="back-btn" onclick="hideSkill()">← رجوع للمهارات</button>
+                <h3>🗣️ محادثات يومية - <span class="level-badge level-a1" id="speaking-level">A1</span></h3>
+                
+                <div class="chat-container">
+                    <div class="chat-message bot">
+                        <strong>Waiter:</strong> Good evening! Welcome to our restaurant. Do you have a reservation?
+                    </div>
+                    <div class="chat-message user">
+                        <strong>You:</strong> Good evening! No, I don't. Do you have a table for two?
+                    </div>
+                    <div class="chat-message bot">
+                        <strong>Waiter:</strong> Yes, of course. This way, please. Here is your table.
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 15px;">تدرب على الرد:</h4>
+                    <p style="margin-bottom: 10px;">What would you say? (اختر الرد المناسب)</p>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="check-btn" onclick="showToast('✅ رائع!')" style="text-align: right;">
+                            Thank you. Can I see the menu, please?
+                        </button>
+                        <button class="check-btn" onclick="showToast('❌ جرب مرة أخرى')" style="text-align: right; background: #f44336;">
+                            I don't like this table.
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم المفردات -->
+            <div class="skill-section" id="vocabulary-section">
+                <button class="back-btn" onclick="hideSkill()">← رجوع للمهارات</button>
+                <h3>🧠 مفردات جديدة - <span class="level-badge level-a1" id="vocabulary-level">A1</span></h3>
+                
+                <div class="vocab-card">
+                    <div>
+                        <div class="vocab-word">Beautiful</div>
+                        <div class="vocab-meaning">جميل / رائع</div>
+                    </div>
+                    <button class="speak-btn" onclick="speakWord('beautiful')">🔊 استمع</button>
+                </div>
+                
+                <div class="vocab-card">
+                    <div>
+                        <div class="vocab-word">Difficult</div>
+                        <div class="vocab-meaning">صعب / معقد</div>
+                    </div>
+                    <button class="speak-btn" onclick="speakWord('difficult')">🔊 استمع</button>
+                </div>
+                
+                <div class="vocab-card">
+                    <div>
+                        <div class="vocab-word">Important</div>
+                        <div class="vocab-meaning">مهم / ضروري</div>
+                    </div>
+                    <button class="speak-btn" onclick="speakWord('important')">🔊 استمع</button>
+                </div>
+                
+                <div class="vocab-card">
+                    <div>
+                        <div class="vocab-word">Interesting</div>
+                        <div class="vocab-meaning">ممتع / مشوق</div>
+                    </div>
+                    <button class="speak-btn" onclick="speakWord('interesting')">🔊 استمع</button>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="check-btn" onclick="showToast('✅ تم حفظ الكلمات في قائمتك!')">حفظ الكلمات</button>
+                </div>
+            </div>
+
+            <!-- قسم القواعد -->
+            <div class="skill-section" id="grammar-section">
+                <button class="back-btn" onclick="hideSkill()">← رجوع للمهارات</button>
+                <h3>📐 قواعد النحو - <span class="level-badge level-a1" id="grammar-level">A1</span></h3>
+                
+                <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">Present Simple - المضارع البسيط</h4>
+                    <p>نستخدمه للعادات والحقائق العامة.</p>
+                    <p style="margin-top: 10px; color: #888;">I/You/We/They + verb</p>
+                    <p style="color: #888;">He/She/It + verb + s/es</p>
+                </div>
+                
+                <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 15px;">اختبر نفسك:</h4>
+                    <p style="margin-bottom: 15px;">She _____ (work) in a hospital.</p>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <label style="cursor: pointer; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                            <input type="radio" name="gq1" value="a"> A) work
+                        </label>
+                        <label style="cursor: pointer; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                            <input type="radio" name="gq1" value="b"> B) works
+                        </label>
+                        <label style="cursor: pointer; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                            <input type="radio" name="gq1" value="c"> C) working
+                        </label>
+                    </div>
+                    <button class="check-btn" onclick="checkAnswer('gq1', 'b')">تحقق</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة الدراسة -->
+        <div class="page" id="study">
+            <div class="page-header">
+                <h2>📚 أدوات الدراسة</h2>
+                <p>أدوات مساعدة لتنظيم وقتك ومذاكرتك</p>
+            </div>
+            
+            <div class="study-tools-grid">
+                <div class="study-tool-card">
+                    <h3>⏰ مؤقت بومودورو</h3>
+                    <p>25 دقيقة دراسة + 5 دقيقة راحة</p>
+                    <div class="pomodoro-timer" id="pomodoro-display">25:00</div>
+                    <div class="timer-controls">
+                        <button class="timer-btn start" onclick="startPomodoro()">بدء</button>
+                        <button class="timer-btn pause" onclick="pausePomodoro()">إيقاف</button>
+                        <button class="timer-btn reset" onclick="resetPomodoro()">إعادة</button>
+                    </div>
+                </div>
+                
+                <div class="study-tool-card">
+                    <h3>✅ قائمة المهام</h3>
+                    <div class="todo-input-group" style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <input type="text" id="study-todo-input" placeholder="مهمة جديدة..." style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,193,7,0.3); background: rgba(0,0,0,0.2); color: #e0e0e0;">
+                        <button onclick="addStudyTodo()" style="padding: 10px 15px; background: #ffc107; border: none; border-radius: 8px; cursor: pointer;">إضافة</button>
+                    </div>
+                    <ul id="study-todo-list" style="list-style: none; text-align: right;"></ul>
+                </div>
+                
+                <div class="study-tool-card">
+                    <h3>📝 ملاحظات سريعة</h3>
+                    <textarea id="quick-notes" placeholder="اكتب ملاحظاتك هنا..." style="width: 100%; min-height: 150px; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,193,7,0.3); background: rgba(0,0,0,0.2); color: #e0e0e0; resize: vertical;"></textarea>
+                    <button onclick="saveNotes()" style="margin-top: 10px; padding: 10px 20px; background: #ffc107; border: none; border-radius: 8px; cursor: pointer; width: 100%;">حفظ الملاحظات</button>
+                </div>
+                
+                <div class="study-tool-card">
+                    <h3>📊 تقدم الدراسة</h3>
+                    <p>ساعات الدراسة هذا الأسبوع</p>
+                    <div style="font-size: 3em; color: #ffc107; margin: 20px 0;">12.5 ساعة</div>
+                    <div style="background: rgba(0,0,0,0.3); height: 20px; border-radius: 10px; overflow: hidden;">
+                        <div style="width: 60%; height: 100%; background: linear-gradient(90deg, #ffc107, #ff9800); border-radius: 10px;"></div>
+                    </div>
+                    <p style="margin-top: 10px; color: #888;">هدفك: 20 ساعة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة التقدم -->
+        <div class="page" id="progress">
+            <div class="page-header">
+                <h2>📊 تقدمي</h2>
+                <p>تتبع مستواك في كل مهارة</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                <div class="skill-card">
+                    <h3>🎧 الاستماع</h3>
+                    <div class="skill-progress" style="margin-top: 15px;">
+                        <div class="skill-progress-bar" style="width: 30%"></div>
+                                        <p style="margin-top: 10px; color: #888;">30% - A1</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>📖 القراءة</h3>
+                    <div class="skill-progress" style="margin-top: 15px;">
+                        <div class="skill-progress-bar" style="width: 45%"></div>
+                    </div>
+                    <p style="margin-top: 10px; color: #888;">45% - A2</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>✍️ الكتابة</h3>
+                    <div class="skill-progress" style="margin-top: 15px;">
+                        <div class="skill-progress-bar" style="width: 25%"></div>
+                    </div>
+                    <p style="margin-top: 10px; color: #888;">25% - A1</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>🗣️ المحادثة</h3>
+                    <div class="skill-progress" style="margin-top: 15px;">
+                        <div class="skill-progress-bar" style="width: 20%"></div>
+                    </div>
+                    <p style="margin-top: 10px; color: #888;">20% - A1</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ==================== التنقل بين الصفحات ====================
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('nav-' + pageId).classList.add('active');
+        }
+
+        // ==================== المهارات ====================
+        function showSkill(skillId) {
+            document.querySelector('.skills-grid').style.display = 'none';
+            document.querySelector('.level-selector').style.display = 'none';
+            
+            document.querySelectorAll('.skill-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(skillId + '-section').classList.add('active');
+        }
+
+        function hideSkill() {
+            document.querySelectorAll('.skill-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelector('.skills-grid').style.display = 'grid';
+            document.querySelector('.level-selector').style.display = 'flex';
+        }
+
+        // ==================== مستوى المستخدم ====================
+        let currentLevel = 'a1';
+        
+        function setLevel(level) {
+            currentLevel = level;
+            
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const levelNames = { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1' };
+            const levelClasses = { a1: 'level-a1', a2: 'level-a2', b1: 'level-b1', b2: 'level-b2', c1: 'level-c1' };
+            
+            document.querySelectorAll('[id$="-level"]').forEach(badge => {
+                badge.textContent = levelNames[level];
+                badge.className = 'level-badge ' + levelClasses[level];
+            });
+            
+            showToast('تم تغيير المستوى إلى ' + levelNames[level]);
+        }
+
+        // ==================== الصوت ====================
+        function speakWord(word) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            } else {
+                showToast('المتصفح لا يدعم النطق');
+            }
+        }
+
+        function playAudio() {
+            const text = document.getElementById('audio-text').textContent;
+            speakWord(text);
+            showToast('🔊 جاري التشغيل...');
+        }
+
+        // ==================== التحقق من الإجابات ====================
+        function checkAnswer(questionName, correctAnswer) {
+            const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+            
+            if (!selected) {
+                showToast('❌ اختر إجابة أولاً');
+                return;
+            }
+            
+            if (selected.value === correctAnswer) {
+                showToast('✅ إجابة صحيحة! أحسنت!');
+                selected.parentElement.style.background = 'rgba(76, 175, 80, 0.3)';
+            } else {
+                showToast('❌ إجابة خاطئة، حاول مرة أخرى');
+                selected.parentElement.style.background = 'rgba(244, 67, 54, 0.3)';
+            }
+        }
+
+        function checkWriting() {
+            const answer = document.getElementById('writing-answer').value.toLowerCase().trim();
+            const feedback = document.getElementById('writing-feedback');
+            
+            if (answer === 'goes') {
+                feedback.innerHTML = '<span style="color: #4caf50;">✅ صحيح! She goes to school every day.</span>';
+            } else {
+                feedback.innerHTML = '<span style="color: #f44336;">❌ حاول مرة أخرى. تذكر: He/She/It + verb + s/es</span>';
+            }
+        }
+
+        // ==================== مؤقت بومودورو ====================
+        let pomodoroTime = 25 * 60;
+        let pomodoroInterval;
+        let isRunning = false;
+
+        function updatePomodoroDisplay() {
+            const minutes = Math.floor(pomodoroTime / 60);
+            const seconds = pomodoroTime % 60;
+            document.getElementById('pomodoro-display').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function startPomodoro() {
+            if (isRunning) return;
+            isRunning = true;
+            pomodoroInterval = setInterval(() => {
+                if (pomodoroTime > 0) {
+                    pomodoroTime--;
+                    updatePomodoroDisplay();
+                } else {
+                    clearInterval(pomodoroInterval);
+                    isRunning = false;
+                    showToast('⏰ انتهى الوقت! خذ استراحة 5 دقائق');
+                }
+            }, 1000);
+        }
+
+        function pausePomodoro() {
+            clearInterval(pomodoroInterval);
+            isRunning = false;
+        }
+
+        function resetPomodoro() {
+            clearInterval(pomodoroInterval);
+            isRunning = false;
+            pomodoroTime = 25 * 60;
+            updatePomodoroDisplay();
+        }
+
+        // ==================== قائمة مهام الدراسة ====================
+        let studyTodos = JSON.parse(localStorage.getItem('studyTodos')) || [];
+        
+        function renderStudyTodos() {
+            const list = document.getElementById('study-todo-list');
+            list.innerHTML = '';
+            
+            studyTodos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.style.cssText = 'padding: 10px; margin: 5px 0; background: rgba(0,0,0,0.2); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;';
+                li.innerHTML = `
+                    <span style="${todo.done ? 'text-decoration: line-through; opacity: 0.5;' : ''}">${todo.text}</span>
+                    <div>
+                        <button onclick="toggleStudyTodo(${index})" style="background: transparent; border: none; color: #4caf50; cursor: pointer; margin-left: 5px;">✓</button>
+                        <button onclick="deleteStudyTodo(${index})" style="background: transparent; border: none; color: #f44336; cursor: pointer;">🗑️</button>
+                    </div>
+                `;
+                list.appendChild(li);
+            });
+            
+            localStorage.setItem('studyTodos', JSON.stringify(studyTodos));
+        }
+
+        function addStudyTodo() {
+            const input = document.getElementById('study-todo-input');
+            const text = input.value.trim();
+            
+            if (text) {
+                studyTodos.push({ text, done: false });
+                input.value = '';
+                renderStudyTodos();
+            }
+        }
+
+        function toggleStudyTodo(index) {
+            studyTodos[index].done = !studyTodos[index].done;
+            renderStudyTodos();
+        }
+
+        function deleteStudyTodo(index) {
+            studyTodos.splice(index, 1);
+            renderStudyTodos();
+        }
+
+        function saveNotes() {
+            const notes = document.getElementById('quick-notes').value;
+            localStorage.setItem('quickNotes', notes);
+            showToast('📝 تم حفظ الملاحظات!');
+        }
+
+        // تحميل الملاحظات
+        document.getElementById('quick-notes').value = localStorage.getItem('quickNotes') || '';
+
+        // تحميل المهام
+        renderStudyTodos();
+
+        // ==================== رسالة ====================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ==================== حفظ التقدم ====================
+        function saveProgress() {
+            const progress = {
+                listening: 30,
+                reading: 45,
+                writing: 25,
+                speaking: 20,
+                vocabulary: 40,
+                grammar: 35,
+                level: currentLevel
+            };
+            localStorage.setItem('englishProgress', JSON.stringify(progress));
+        }
+
+        // تحميل التقدم
+        const savedProgress = JSON.parse(localStorage.getItem('englishProgress'));
+        if (savedProgress) {
+            currentLevel = savedProgress.level || 'a1';
+        }
+    </script>
+</body>
+</html>
